@@ -1,0 +1,15 @@
+# Temporales de trabajo, no forman parte del sitio
+_tmp_src/
+_tmp_*.py
+
+# Fotos sueltas que no usa ninguna página
+40674664-7c57-4d8f-beae-c3ab04e3e949.webp
+fab9fac4-1a94-49f3-a416-5429d4168089.webp
+
+# Sistema y secretos
+Thumbs.db
+Desktop.ini
+.DS_Store
+.env
+.env.*
+*.log
