@@ -1035,24 +1035,45 @@ a.thumb, a.line__name { text-decoration: none; color: inherit; }
   .footer__news form { width: 100%; }
   .footer__news input { min-width: 0; width: 100%; }
   .contact-line { overflow-wrap: anywhere; }
-  .popup { padding: 12px; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
-  .popup__grid { grid-template-columns: 1fr; }
-  .popup__media { height: 112px; min-height: 0; }
-  .popup__logo { left: 16px; top: 14px; font-size: 20px; }
-  .popup__badge { width: 72px; height: 72px; top: 12px; right: 12px; }
-  .popup__badge-core { inset: 15px; }
-  .popup__badge-core strong { font-size: 16px; }
-  .popup__badge-core small { font-size: 8px; letter-spacing: .08em; }
-  .popup__caption { left: 16px; right: 92px; bottom: 10px; }
-  .popup__caption strong { max-width: none; font-size: 15px; line-height: 18px; }
+  .popup {
+    align-items: flex-start;
+    height: 100svh;
+    max-height: 100svh;
+    padding: 8px;
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+  .popup__card {
+    width: 100%;
+    margin-block: auto;
+    max-height: calc(100svh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    animation: none;
+    clip-path: none;
+  }
+  .popup__grid { grid-template-columns: 1fr; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .popup__media { height: 56px; min-height: 0; }
+  .popup__logo { left: 14px; top: 16px; font-size: 18px; }
+  .popup__badge { width: 44px; height: 44px; top: 6px; right: 8px; }
+  .popup__badge svg { display: none; }
+  .popup__badge-core { inset: 0; }
+  .popup__badge-core strong { font-size: 13px; }
+  .popup__badge-core small { display: none; }
+  .popup__caption { display: none; }
   .popup__prod { display: none; }
-  .popup__body { padding: 16px 16px 14px; gap: 12px; }
-  .popup__form { gap: 10px !important; }
-  .popup__title { font-size: 26px; line-height: 30px; }
-  .popup__lead { font-size: 14px; line-height: 20px; }
-  .popup .btn--lg { min-height: 46px; }
-  .popup__perks { gap: 8px 12px; padding-top: 10px; }
-  .popup__x { top: 8px; right: 8px; }
+  .popup__body { padding: 12px 48px 10px 14px; gap: 8px; }
+  .popup__form { gap: 8px !important; }
+  .popup__title { font-size: 22px; line-height: 26px; }
+  .popup__lead { font-size: 13px; line-height: 18px; }
+  .popup .input input { height: 42px; }
+  .popup .btn--lg { min-height: 44px; font-size: 15px; }
+  .popup__legal { font-size: 11px; line-height: 15px; }
+  .popup__perks { gap: 6px 10px; padding-top: 8px; }
+  .popup__perks span { font-size: 12px; }
+  .popup__perks i { width: 26px; height: 26px; }
+  .popup__x { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; background: #fff; }
+  .popup__no { min-height: 28px; font-size: 12px; }
 }
 @media (max-width: 700px) {
   .section { padding-top: 64px; }
@@ -1108,8 +1129,7 @@ a.thumb, a.line__name { text-decoration: none; color: inherit; }
   .hero__dot { font-size: 11px; white-space: nowrap; }
   .hero { height: 560px; }
   .slide__title { font-size: 34px; line-height: 38px; }
-  .popup__media { height: 96px; }
-  .popup__caption strong { font-size: 14px; line-height: 17px; }
+  .popup__title { font-size: 20px; line-height: 24px; }
 }
 @media (max-width: 380px) {
   .logo__name { font-size: 26px; }
