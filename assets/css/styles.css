@@ -612,10 +612,10 @@ p { margin: 0; }
 @keyframes pShine { 0% { transform: translateX(-120%) skewX(-20deg); } 60%, 100% { transform: translateX(320%) skewX(-20deg); } }
 @keyframes pCheck { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
 @keyframes pOut { to { opacity: 0; transform: translateY(20px) scale(.96); } }
-.popup { position: fixed; inset: 0; z-index: 500; background: rgba(0,11,51,.58); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 24px; overflow-y: auto; animation: pBg .5s ease both; }
+.popup { position: fixed; inset: 0; z-index: 500; background: rgba(0,11,51,.58); backdrop-filter: blur(6px); display: flex; align-items: flex-start; justify-content: center; padding: 24px; overflow-y: auto; animation: pBg .5s ease both; }
 .popup[hidden] { display: none; }
 .popup.is-closing, .popup.is-closing .popup__card { animation: pOut .35s ease both; }
-.popup__card { position: relative; width: 1000px; max-width: 100%; background: #fff; border-radius: var(--r-xl); overflow: hidden; box-shadow: var(--sombra-lg); animation: pCard .9s var(--ease) .15s both; }
+.popup__card { position: relative; width: 1000px; max-width: 100%; margin-block: auto; background: #fff; border-radius: var(--r-xl); overflow: hidden; box-shadow: var(--sombra-lg); animation: pCard .9s var(--ease) .15s both; }
 .popup__grid { position: relative; display: grid; grid-template-columns: .95fr 1.05fr; align-items: stretch; }
 .popup__media { position: relative; min-height: 600px; height: 100%; overflow: hidden; background: var(--marino-700); }
 .popup__media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 38% 40%; animation: pZoom 1.6s var(--ease) .15s both; }
@@ -1035,11 +1035,24 @@ a.thumb, a.line__name { text-decoration: none; color: inherit; }
   .footer__news form { width: 100%; }
   .footer__news input { min-width: 0; width: 100%; }
   .contact-line { overflow-wrap: anywhere; }
+  .popup { padding: 12px; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
   .popup__grid { grid-template-columns: 1fr; }
-  .popup__media { height: 200px; min-height: 0; }
+  .popup__media { height: 112px; min-height: 0; }
+  .popup__logo { left: 16px; top: 14px; font-size: 20px; }
+  .popup__badge { width: 72px; height: 72px; top: 12px; right: 12px; }
+  .popup__badge-core { inset: 15px; }
+  .popup__badge-core strong { font-size: 16px; }
+  .popup__badge-core small { font-size: 8px; letter-spacing: .08em; }
+  .popup__caption { left: 16px; right: 92px; bottom: 10px; }
+  .popup__caption strong { max-width: none; font-size: 15px; line-height: 18px; }
   .popup__prod { display: none; }
-  .popup__body { padding: 28px 24px; }
-  .popup__title { font-size: 30px; line-height: 34px; }
+  .popup__body { padding: 16px 16px 14px; gap: 12px; }
+  .popup__form { gap: 10px !important; }
+  .popup__title { font-size: 26px; line-height: 30px; }
+  .popup__lead { font-size: 14px; line-height: 20px; }
+  .popup .btn--lg { min-height: 46px; }
+  .popup__perks { gap: 8px 12px; padding-top: 10px; }
+  .popup__x { top: 8px; right: 8px; }
 }
 @media (max-width: 700px) {
   .section { padding-top: 64px; }
@@ -1095,11 +1108,8 @@ a.thumb, a.line__name { text-decoration: none; color: inherit; }
   .hero__dot { font-size: 11px; white-space: nowrap; }
   .hero { height: 560px; }
   .slide__title { font-size: 34px; line-height: 38px; }
-  .popup { padding: 12px; }
-  .popup__badge { width: 88px; height: 88px; }
-  .popup__badge-core { inset: 18px; }
-  .popup__caption { right: 16px; }
-  .popup__caption strong { max-width: none; font-size: 18px; line-height: 22px; }
+  .popup__media { height: 96px; }
+  .popup__caption strong { font-size: 14px; line-height: 17px; }
 }
 @media (max-width: 380px) {
   .logo__name { font-size: 26px; }
